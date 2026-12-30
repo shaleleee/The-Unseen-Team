@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorer Passport — The Unseen Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <h2>EXPLORER</h2>
+        <p>YOUR LEARNING SPACE</p>
+      </div>
+    </div>
+
+    <div class="sidebar-label" data-i18n="workspace">RUANG EKSPLORASI</div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="home">
+        <span>⌂</span><span data-i18n="home">Beranda</span>
+      </button>
+      <button class="nav-item" data-page="yen">
+        <span>♡</span><span data-i18n="aboutYEN">Tentang YEN</span>
+      </button>
+      <button class="nav-item" data-page="missions">
+        <span>✧</span><span data-i18n="missionList">Daftar Misi</span>
+      </button>
+      <button class="nav-item" data-page="details">
+        <span>⌕</span><span data-i18n="missionDetail">Detail Misi</span>
+      </button>
+      <button class="nav-item" data-page="teamlab">
+        <span>♧</span><span>Team Lab</span>
+      </button>
+      <button class="nav-item" data-page="passport">
+        <span>▤</span><span>My Passport</span>
+      </button>
+      <button class="nav-item" data-page="rank">
+        <span>♕</span><span>My Rank</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-quote">
+      <span>“</span>
+      <p data-i18n="sidebarQuote">Setiap orang punya potensi. Tugas kita adalah menemukan cara terbaik untuk mengembangkannya.</p>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="mini-brand">YEN · YOUNG EXPLORERS NETWORK</div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="topbar-label">EXPLORER PASSPORT</p>
+        <h1 id="pageHeading">Beranda</h1>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="languageToggle" class="icon-button">EN</button>
+        <button id="themeToggle" class="icon-button">🌙 Dark</button>
+      </div>
+    </header>
+
+    <!-- 1. HOME -->
+    <section class="page active" id="page-home">
+
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow" data-i18n="welcomeTag">SELAMAT DATANG, EXPLORER!</span>
+          <h2 data-i18n="heroTitle">Temukan potensi dalam setiap kolaborasi.</h2>
+          <p data-i18n="heroDesc">Belajar memahami dinamika tim, mengambil keputusan, dan menemukan bahwa setiap peran memiliki arti.</p>
+          <button class="primary-button" data-goto="missions">
+            <span data-i18n="exploreMissions">Jelajahi Misi</span> →
+          </button>
+        </div>
+        <div class="hero-decoration">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-star">✦</div>
+          <div class="floating-heart">♡</div>
+          <div class="floating-dot"></div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow" data-i18n="yourProgress">PERKEMBANGANMU</span>
+          <h2 data-i18n="keepGrowing">Terus berkembang, satu langkah setiap waktu.</h2>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-icon pink">✧</div>
+          <p data-i18n="totalXP">Total XP</p>
+          <h3 id="homeXP">0 XP</h3>
+          <small data-i18n="experiencePoints">Poin pengalaman</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon peach">✓</div>
+          <p data-i18n="completedMissions">Misi Selesai</p>
+          <h3 id="homeCompleted">0</h3>
+          <small data-i18n="allTime">Sepanjang perjalanan</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon lavender">♕</div>
+          <p data-i18n="currentRank">Peringkat Saat Ini</p>
+          <h3 id="homeRank">New Explorer</h3>
+          <small data-i18n="yourJourney">Perjalananmu</small>
+        </article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel daily-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow" data-i18n="dailyChallenge">TANTANGAN HARIAN</span>
+              <h3 data-i18n="readyForToday">Siap untuk tantangan hari ini?</h3>
+            </div>
+            <span class="panel-icon">✦</span>
+          </div>
+
+          <p data-i18n="dailyChallengeDesc">Selesaikan tiga misi dan latih kemampuan mengambil keputusan.</p>
+
+          <div class="progress-info">
+            <span data-i18n="todaysProgress">Progres Hari Ini</span>
+            <strong id="homeMissionProgress">0/3</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="homeProgressBar"></div>
+          </div>
+
+          <button class="secondary-button" data-goto="missions">
+            <span data-i18n="viewMissions">Lihat Misi</span> →
+          </button>
+        </article>
+
+        <article class="quote-card">
+          <span class="quote-mark">“</span>
+          <p data-i18n="homeQuote">Kolaborasi bukan tentang menjadi yang paling hebat, melainkan tentang membuat setiap orang berarti.</p>
+          <span class="quote-decoration">♡</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT YEN -->
+    <section class="page" id="page-yen">
+      <div class="page-intro">
+        <span class="eyebrow" data-i18n="aboutMovement">TENTANG GERAKAN INI</span>
+        <h2 data-i18n="meetYEN">Meet YEN</h2>
+        <p class="intro-subtitle">Young Explorers Network</p>
+        <p data-i18n="yenDesc">YEN adalah ruang eksplorasi untuk memahami cara orang bekerja sama, menyelesaikan tantangan, dan berkembang melalui pengalaman.</p>
+      </div>
+
+      <div class="yen-banner">
+        <div class="yen-banner-symbol">YEN</div>
+        <div>
+          <span class="eyebrow">YOUNG EXPLORERS NETWORK</span>
+          <h3 data-i18n="yenMeaningTitle">Bukan sekadar membagi tugas. Ini tentang memahami manusia.</h3>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow" data-i18n="yenMeaningLabel">THE IDEA BEHIND YEN</span>
+          <h2 data-i18n="yenMeaningTitle">Bukan sekadar membagi tugas. Ini tentang memahami manusia.</h2>
+        </div>
+      </div>
+
+      <div class="value-grid">
+        <article class="value-card">
+          <div class="value-number">01</div>
+          <div class="value-symbol">♡</div>
+          <h3 data-i18n="yenValue1Title">Understand</h3>
+          <p data-i18n="yenValue1Desc">Memahami karakter, kekuatan, dan kebutuhan setiap anggota tim.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="value-number">02</div>
+          <div class="value-symbol">✧</div>
+          <h3 data-i18n="yenValue2Title">Connect</h3>
+          <p data-i18n="yenValue2Desc">Membangun komunikasi dan hubungan yang membuat kolaborasi berjalan.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="value-number">03</div>
+          <div class="value-symbol">❀</div>
+          <h3 data-i18n="yenValue3Title">Grow</h3>
+          <p data-i18n="yenValue3Desc">Belajar dari keputusan, tantangan, dan pengalaman bersama.</p>
+        </article>
+      </div>
+
+      <div class="yen-quote">
+        <p data-i18n="yenQuote">Tim yang baik bukan tim yang anggotanya sama, tetapi tim yang tahu bagaimana perbedaan dapat saling melengkapi.</p>
+        <span>— YOUNG EXPLORERS NETWORK</span>
+      </div>
+    </section>
+
+    <!-- 3. MISSIONS -->
+    <section class="page" id="page-missions">
+      <div class="page-intro">
+        <span class="eyebrow" data-i18n="yourDailyAdventure">PETUALANGAN HARIANMU</span>
+        <h2 data-i18n="dailyMissions">Daftar Misi</h2>
+        <p data-i18n="missionIntro">Selesaikan tantangan hari ini untuk mengembangkan kemampuanmu.</p>
+      </div>
+
+      <div class="mission-date-card">
+        <div>
+          <span class="eyebrow" data-i18n="todaysExpedition">EKSPEDISI HARI INI</span>
+          <h3 id="missionDate">-</h3>
+        </div>
+        <div class="mission-date-icon">☼</div>
+      </div>
+
+      <div class="mission-progress-card">
+        <div class="progress-info">
+          <span data-i18n="dailyProgress">Progres Harian</span>
+          <strong id="missionProgressText">0/3</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="missionProgressBar"></div>
+        </div>
+      </div>
+
+      <div id="missionList" class="mission-list"></div>
+
+      <div id="allDonePanel" class="all-done-panel">
+        <div class="done-icon">✿</div>
+        <h3 data-i18n="allCompleted">Semua misi selesai!</h3>
+        <h4 data-i18n="doneTitle">Petualangan hari ini berhasil diselesaikan.</h4>
+        <p data-i18n="doneDesc">Kamu sudah menyelesaikan seluruh tantangan hari ini. Beristirahatlah dan bersiap untuk pengalaman baru.</p>
+        <strong data-i18n="tomorrowNote">Misi berikutnya akan tersedia besok.</strong>
+      </div>
+    </section>
+
+    <!-- 4. MISSION DETAILS -->
+    <section class="page" id="page-details">
+      <div class="page-intro">
+        <span class="eyebrow" data-i18n="missionWorkspace">RUANG SIMULASI</span>
+        <h2 data-i18n="missionDetailTitle">Detail Misi</h2>
+        <p data-i18n="missionDetailIntro">Uji kemampuanmu dalam menghadapi situasi yang membutuhkan pertimbangan.</p>
+      </div>
+
+      <div class="panel detail-picker-panel">
+        <label for="detailPicker" data-i18n="chooseMission">Pilih Tantangan</label>
+        <select id="detailPicker">
+          <option value="" data-i18n="selectMission">Pilih salah satu misi</option>
+        </select>
+      </div>
+
+      <div id="scenarioPanel" class="scenario-container">
+        <div class="empty-state">
+          <div>✧</div>
+          <h3 data-i18n="selectMission">Pilih salah satu misi</h3>
+          <p data-i18n="selectMissionDesc">Setiap keputusan memiliki konsekuensi. Temukan pilihan yang paling efektif.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TEAM LAB -->
+    <section class="page" id="page-teamlab">
+      <div class="page-intro">
+        <span class="eyebrow" data-i18n="teamLabEyebrow">TEAMWORK SIMULATION</span>
+        <h2 data-i18n="teamExercise">Latihan Kolaborasi</h2>
+        <p data-i18n="teamLabIntro">Tidak ada satu anggota yang bisa mengerjakan semuanya.</p>
+      </div>
+
+      <div class="team-intro-card">
+        <div class="team-intro-icon">♧</div>
+        <div>
+          <h3 data-i18n="buildYourTeam">Bangun Tim Terbaikmu</h3>
+          <p data-i18n="teamLabDesc">Tempatkan setiap anggota pada peran yang paling sesuai dengan kemampuan dan situasinya.</p>
+        </div>
+      </div>
+
+      <div id="teamScenario" class="panel team-scenario"></div>
+
+      <div class="section-heading compact-heading">
+        <div>
+          <span class="eyebrow">STEP 01</span>
+          <h2 data-i18n="teamMembersTitle">Kenali Anggota Tim</h2>
+        </div>
+      </div>
+
+      <div id="teamMembers" class="member-grid"></div>
+
+      <div class="section-heading compact-heading">
+        <div>
+          <span class="eyebrow">STEP 02</span>
+          <h2 data-i18n="teamRolesTitle">Bagikan Peran</h2>
+        </div>
+      </div>
+
+      <p class="helper-text" data-i18n="teamRoleHint">Setiap anggota hanya dapat menempati satu peran. Pertimbangkan kemampuan dan ketersediaan mereka.</p>
+
+      <div id="teamRoles" class="role-grid"></div>
+
+      <div class="team-actions">
+        <button id="newTeamRound" class="secondary-button" data-i18n="newScenario">Skenario Baru</button>
+        <button id="evaluateTeam" class="primary-button" data-i18n="evaluateTeam">Evaluasi Tim</button>
+        <button id="optimalStructure" class="outline-button" style="display:none" data-i18n="optimalStructure">Optimal Structure</button>
+      </div>
+
+      <div id="teamResult" class="team-result"></div>
+    </section>
+
+    <!-- 6. PASSPORT -->
+    <section class="page" id="page-passport">
+      <div class="page-intro">
+        <span class="eyebrow" data-i18n="personalRecord">CATATAN PERJALANAN</span>
+        <h2>My Passport</h2>
+        <p data-i18n="passportIntro">Semua pencapaian dan pengalamanmu tersimpan di sini.</p>
+      </div>
+
+      <div class="passport-card">
+        <div class="passport-top">
+          <span>YEN · EXPLORER PASSPORT</span>
+          <span class="passport-stamp">✦</span>
+        </div>
+        <div class="passport-middle">
+          <div class="passport-avatar">♡</div>
+          <div>
+            <span class="eyebrow">YOUR JOURNEY</span>
+            <h2 id="passportRank">New Explorer</h2>
+            <p id="passportXP">0 XP</p>
+          </div>
+        </div>
+        <div class="passport-bottom">
+          <span>YOUNG EXPLORERS NETWORK</span>
+          <span>EST. 2026</span>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow" data-i18n="yourHistory">RIWAYATMU</span>
+          <h2 data-i18n="missionJournal">Jurnal Perjalanan</h2>
+          <p data-i18n="growthJourney">Setiap pengalaman adalah bagian dari perkembanganmu.</p>
+        </div>
+      </div>
+
+      <div id="passportHistory" class="history-list"></div>
+    </section>
+
+    <!-- 7. RANK -->
+    <section class="page" id="page-rank">
+      <div class="page-intro">
+        <span class="eyebrow">YOUR ACHIEVEMENTS</span>
+        <h2>My Rank</h2>
+        <p data-i18n="rankIntro">Terus berkembang dan buka peringkat berikutnya.</p>
+      </div>
+
+      <div class="rank-overview panel">
+        <span class="eyebrow" data-i18n="currentStanding">PERINGKAT SAAT INI</span>
+        <h2 id="rankCurrent">New Explorer</h2>
+        <h3 id="rankXP">0 XP</h3>
+        <div class="progress-track">
+          <div class="progress-fill" id="rankProgress"></div>
+        </div>
+        <p id="rankNextText">500 XP lagi menuju Curious Explorer</p>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow" data-i18n="rankMilestones">TAHAPAN PERINGKAT</span>
+          <h2 data-i18n="yourPath">Perjalanan Peringkat</h2>
+        </div>
+      </div>
+
+      <div id="rankList" class="rank-list"></div>
+    </section>
+
+    <footer class="footer">
+      <p data-i18n="footerText">Made for curious minds. © Explorer Passport — YEN</p>
+    </footer>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
